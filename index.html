@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Case Studies — Exam Practice</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img class="brand-logo" src="logo.svg" alt="ML Case Studies logo" width="36" height="36" />
+        <div class="brand-text">
+          <div class="brand-title">ML Case Studies</div>
+          <div class="brand-sub" id="brandSub">18 MCQ + 10 Essay · Labs 1–10</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="action-btn" id="cheatBtn" title="Quick Exam Cheat Sheet">
+          <span class="btn-emoji">📋</span>
+          <span class="btn-text">Cheat Sheet</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ar">مصري</button>
+          <button class="lang-btn active" data-lang="both">Both</button>
+        </div>
+        <button class="action-btn icon-only" id="themeBtn" aria-label="Toggle theme" title="Light / Dark">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + Live Scoreboard -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Train for Case-Study Exams</h1>
+        <p class="hero-en">Real exam-style scenarios, ready-made code snippets, bug hunts, and output reading — no coding from scratch.</p>
+        <p class="hero-ar ar-text">أسئلة شبه الامتحان بالظبط: مواقف عملية، كود جاهز تقراه، أخطاء تطلعها، ونتايج تفسرها — من غير ما تكتب كود من الصفر.</p>
+      </div>
+
+      <div class="scoreboard">
+        <div class="stat">
+          <div class="stat-val" id="statAnswered">0 / 18</div>
+          <div class="stat-lbl">MCQ Done</div>
+        </div>
+        <div class="stat good">
+          <div class="stat-val" id="statCorrect">0</div>
+          <div class="stat-lbl">MCQ Right</div>
+        </div>
+        <div class="stat essay-stat">
+          <div class="stat-val" id="statEssay">0 / 10</div>
+          <div class="stat-lbl">Essay Done</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="score-btns">
+          <button class="mini-btn" id="shuffleBtn">🔀 Shuffle</button>
+          <button class="mini-btn danger" id="resetBtn">↺ Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Format Switcher (All / MCQ / Essay) -->
+    <section class="format-bar" id="formatBar">
+      <button class="fmt-btn active" data-fmt="all">All (28)</button>
+      <button class="fmt-btn" data-fmt="mcq">MCQ Only (18)</button>
+      <button class="fmt-btn" data-fmt="essay">Essay Only (10)</button>
+    </section>
+
+    <!-- Filters -->
+    <section class="filter-bar" id="filterBar"></section>
+
+    <!-- Cards / Cases -->
+    <section class="cases-list" id="casesList"></section>
+
+    <!-- Finish banner -->
+    <section class="finish-banner hidden" id="finishBanner"></section>
+  </main>
+
+  <!-- Quick Cheat Sheet Modal -->
+  <div class="modal-backdrop hidden" id="cheatModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Exam Cheat Sheet">
+      <div class="modal-head">
+        <h2>⚡ Quick Exam Cheat Sheet</h2>
+        <button class="action-btn icon-only" id="closeCheatBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="cheatBody"></div>
+    </div>
+  </div>
+
+  <script src="cases-data.js"></script>
+  <script src="essay-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
